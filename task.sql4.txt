@@ -1,0 +1,52 @@
+create database emp_details;
+use emp_details;
+show databases;
+create table dept (dept_no int primary key,dept_name varchar(45),location varchar(50));
+desc dept;
+insert into dept values (10,'ACCOUNTING','NEW YORK'),
+(20,'RESEARCH','DALLAS'),
+(30,'SALES','CHICAGO'),
+(40,'OPERATIONS','BOSTON');
+select *from dept;
+create table emp (emp_no int primary key,emp_name varchar(30),job varchar(45),MGR int,hire_date date,salary decimal(8.2),comm decimal(8.2),
+dept_no int ,foreign key (dept_no) references dept(dept_no));
+desc emp;
+insert into emp values(7369,'SMITH','CLERK',7902,'1980-12-17',800,NULL,20),
+(7499,'ALLEN','SALESMAN',7698,'1981-02-20',1600,300,30),
+(7521,'WARD','SALESMAN',7698,'1981-02-22',1250,500,30),
+(7566,'JONES','MANAGER',7839,'1981-04-02',2975,NULL,20),
+(7654,'MARTIN','SALESMAN',7698,'1981-09-28',1250,1400,30),
+(7698,'BLAKE','MANAGER',7839,'1981-05-01',2850,NULL,30),
+(7782,'CLARK','MANAGER',7839,'1981-06-09',2450,NULL,10),
+(7788,'SCOTT','ANALYST',7566,'1982-12-09',3000,NULL,20),
+(7839,'KING','PRESIDENT',NULL,'1981-11-17',5000,NULL,10),
+(7844,'TURNER','SALESMAN',7698,'1981-09-08',1500,0,30),
+(7876,'ADAMS','CLERK',7788,'1983-01-12',1100,NULL,20),
+(7900,'JAMES','CLERK',7698,'1981-12-03',950,NULL,30),
+(7902,'FORD','ANALYST',7566,'1981-12-03',3000,NULL,20),
+(7934,'MILLER','CLERK',7782,'1982-01-23',1300,NULL,10);
+select *from emp;
+select emp_name from emp where job='CLERK';
+select salary from emp where job='SALESMAN';
+select *from emp where salary>2000;
+select *from emp where emp_name='JONES';
+select * from emp where hire_date > '1981-01-01';
+select emp_no from emp where dept_no='30'; 
+select emp_name,hire_date from emp where hire_date <'1981-01-01';
+select * from emp where job='MANAGER';
+select emp_no,salary from emp where comm=1400;
+select *from emp where comm >salary;
+select emp_no from emp where hire_date <'1987-01-01';
+select * from emp where job='ANALYST';
+select * from emp where salary >2000;
+select * from emp where comm =1400;
+
+
+
+
+
+
+
+
+
+
